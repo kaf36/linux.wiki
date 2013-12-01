@@ -1,0 +1,384 @@
+== Описание ==
+
+В данной работе изучаются:
+* работа с утилитами управления пакетами и репозиториями rpm и yum
+* работа с утилитами создания новых пакетов rpmbuild и репозиториев createrepo
+* работа с системой контроля версий git на примере github.com
+
+Для выполнения индивидуальных заданий используйте уникальный номер, как комбинацию '''k04-<номер_группы>-<номер_студента>'''. Например: '''k04-361-01''' или '''k04-362-01'''.
+
+Соглашения и команды:
+
+<code># - команда выполняется от имени суперпользователя (root)</code>  
+
+<code>$ - команда выполняется от имени обычного пользователя</code>
+
+  su - для перехода в режим root 
+  exit - для возврата в режим обычного пользователя
+  man (rpm,yum,rpmbuild) - руководство по команде (справочные данные)
+  less - команда для постраничного вывода на экран. Для выхода из less нажать клавишу q.
+  wc - команда для подсчета строк, слов и символов.
+
+== Работа с настроенными rpm-репозиториями ==
+
+1. Выведите список доступных репозиториев и групп (коллекций) пакетов. Определите количество пакетов в кажом из них.
+
+<code># yum repolist</code>
+
+<code># yum grouplist</code>
+
+2. Выведите список установленных пакетов и подсчитайте их количество.
+
+<code># rpm -qa | less</code>
+
+<code># rpm -qa | wc -l</code>
+
+<code># yum list installed | less</code>
+
+3. Определите установлен ли в системе пакет построения графиков функций gnuplot
+
+<code># rpm -qa | grep gnuplot</code>
+
+Найдите пакет gnuplot в доступных репозиториях
+
+<code># yum search gnuplot</code>
+
+Выведите информацию о пакете gnuplot
+
+<code># yum info gnuplot</code>
+
+4. Установите пакет gnuplot. 
+
+<code># yum install gnuplot</code>
+
+Какие еще пакеты были установлены для удовлетворения зависимостей?
+
+5. Выведите информацию об установленном пакете
+
+<code># rpm -qi gnuplot</code>
+
+<code># yum list installed gnuplot</code>
+
+6. Выведите список установленных файлов из пакета gnuplot
+
+<code># rpm -ql gnuplot</code>
+
+Определите, к какому пакету относится файл /usr/bin/gnuplot-wx
+
+<code># rpm -qf /usr/bin/gnuplot-wx</code>
+
+7. Определите зависимости для пакета gnuplot
+
+<code># yum deplist gnuplot</code>
+
+Попробуйте удалить пакет gnuplot-common с помощью утилиты rpm
+
+<code># rpm -e gnuplot-common</code>
+
+8. Удалите пакет gnuplot и его зависимости. Сравните работу утилит rpm и yum.
+
+<code># yum remove gnuplot-common</code>
+
+== Подключение существующих репозиториев ==
+
+1. Подключите новый репозиторий yandex, расположенный по адресу http://mirror.yandex.ru/epel/6/x86_64/.
+
+Создайте файл /etc/yum.repos.d/yandex.repo со следующим содержимым:
+
+<code>[yandex]</code>
+
+<code>name=yandex-updates</code>
+
+<code>baseurl=http://mirror.yandex.ru/epel/6/x86_64/</code>
+
+<code>enabled=1</code>
+
+<code>gpgcheck=0</code>
+
+2. Убедитесь, что подключенный репозиторий доступен. 
+
+<code># yum clean all</code>
+
+<code># yum repolist yandex</code>
+
+== Создание rpm-пакета из программы на языке Bash ==
+
+1. Создайте новый пакет. Используйте утилиту rpmbuild. Установите группу средств разработки.
+
+<code># yum install @development tools</code>
+
+<code># yum install rpmdev*</code>
+
+2. Подготовьте каталоги для сборки пакета (SOURCES, SPECS, BUILD, RPMS, SRPMS):
+
+<code>$ rpmdev-setuptree</code>
+
+3. Перейдите в каталог SOURCES. Создайте каталог k04-№группы-№студента-1.0. Например: k04-361-01-1.0 или k04-362-01-1.0.
+
+<code>$ cd ~/rpmbuild/SOURCES</code>
+
+<code>$ mkdir k04-№группы-№студента-1.0</code> 
+
+В качестве содержимого пакета создайте скрипт, выполняющий команду date.
+
+<code>$ cd k04-№группы-№студента-1.0</code> 
+
+<code>$ vi k04-<№группы>-<№студента></code>
+
+С помощью текстового редактора vi:
+
+<code>#!/bin/bash</code>
+
+<code>date</code>
+
+4. Создайте архив k04-№группы-№студента-1.0
+
+<code>$ cd /home/student/rpmbuild/SOURCES/</code>
+
+<code>$ tar cvzf k04-№группы-№студента-1.0.tar.gz k04-№группы-№студента-1.0</code>
+
+5. Перейдите в каталог SPECS.
+
+<code>$ cd ~/rpmbuild/SPECS</code>
+
+Создайте файл k04-№группы-№студента-1.0.spec со следующим содержимым:
+
+<code>Name:	k04-№группы-№студента</code>
+	
+<code>Version:	1.0</code>
+
+<code>Release:	1%{?dist}</code>
+
+<code>Summary:	Программа студента ... группы ...</code>
+
+<code>Group:	Testing</code>
+
+<code>License:	GPL</code>
+
+<code>URL:	http://www.lug.mephist.ru</code>
+
+<code>Source0:	        %{name}-%{version}.tar.gz</code>
+
+<code>BuildRoot: 	%(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)	</code>
+
+<code>BuildRequires:	/bin/rm, /bin/mkdir, /bin/cp</code>
+
+<code>Requires:		/bin/bash, /bin/date</code>
+
+<code>%description</code>
+
+<code>A test package</code>
+
+<code>%prep</code> 
+
+<code>%setup -q</code>
+
+<code>%build</code>
+
+<code>#configure</code>
+
+<code>#make %{&_smp_mflags}</code>
+
+<code>%install</code>
+
+<code>rm -rf $RPM_BUILD_ROOT</code>
+
+<code>#make install DESTDIR=$RPM_BUILD_ROOT</code>
+
+<code>mkdir -p $RPM_BUILD_ROOT/usr/local/bin</code>
+
+<code>cp k04-<№группы>-<№студента> $RPM_BUILD_ROOT/usr/local/bin</code>
+
+<code>%clean</code>
+
+<code>rm -rf $RPM_BUILD_ROOT</code>
+
+<code>%files</code>
+
+<code>%defattr(-,root,root,-)</code>
+
+<code>#%doc</code>
+
+<code>%attr(0755,root,root)/usr/local/bin/k04-<№группы>-<№студента></code>
+
+<code>%changelog</code>
+
+<code>* Thu Oct 16 2012 <Фамилия></code>
+
+<code>- Added /usr/local/bin/k04-<№группы>-<№студента></code>
+
+6. Выполните сборку пакета.
+
+<code>$ rpmbuild -ba k04-№группы-№студента.spec</code>
+
+Если скрипт и spec файлы не содержат ошибок, то в результате в каталоге RPMS, будет создан бинарный пакет k04-№группы-№студента-1.0-1.el6.i686.rpm, а в каталоге SRPMS будет создан исходный пакет k04-№группы-№студента-1.0-1.el6.src.rpm.
+
+7. Установите пакет k04-№группы-№студента-1.0-1.el6.rpm. Выполните команду k04-<№группы>-<№студента>.
+
+<code>$ cd ~/rpmbuild/RPMS/arch(x86_64,i686)</code>
+
+<code>$ su</code>
+
+<code># rpm -i k04-№группы-№студента-1.0-1.el6.rpm</code>
+
+8. Проверьте работоспособность установленной программы. Выполните команду: 
+
+<code>$ k04-<№группы>-<№студента></code>
+
+== Создание rpm-пакета из программы на языке C ==
+
+1. Создайте новый пакет. Используйте утилиту rpmbuild. Установите группу средств разработки.
+
+<code># yum install @development tools</code>
+
+<code># yum install rpmdev*</code>
+
+2. Подготовьте каталоги для сборки пакета (SOURCES, SPECS, BUILD, RPMS, SRPMS):
+
+<code>$ rpmdev-setuptree</code>
+
+3. Перейдите в каталог SOURCES. Создайте каталог k04-№группы-№студента-1.1. Например: k04-361-01-1.1 или k04-362-01-1.1.
+
+<code>$ cd ~/rpmbuild/SOURCES</code>
+
+<code>$ mkdir k04-№группы-№студента-1.1</code> 
+
+В качестве содержимого пакета создайте скрипт, разработанной программы на языке С
+
+<code>$ cd k04-№группы-№студента-1.1</code> 
+
+<code>$ vi k04-<№группы>-<№студента>.c</code>
+
+4. Создайте архив k04-№группы-№студента-1.1
+
+<code>$ cd /home/student/rpmbuild/SOURCES/</code>
+
+<code>$ tar cvfz k04-№группы-№студента-1.1.tar.gz k04-№группы-№студента-1.1.c</code>
+
+5. Перейдите в каталог SPECS.
+
+<code>$ cd ~/rpmbuild/SPECS</code>
+
+Создайте файл имя.spec со следующим содержимым:
+
+<code>Name:	k04-№группы-№студента</code>
+	
+<code>Version:	1.1</code>
+
+<code>Release:	1%{?dist}</code>
+
+<code>Summary:	Программа студента ... группы ...</code>
+
+<code>Group:	Testing</code>
+
+<code>License:	GPL</code>
+
+<code>URL:	http://www.lug.mephist.ru</code>
+
+<code>Source:	        %{name}-%{version}.tar.gz</code>
+
+<code>BuildRoot: 	/tmp/имя	</code>
+
+<code>%description</code>
+
+<code>A test package</code>
+
+<code>%prep</code> 
+
+<code>%setup -c имя </code>
+
+<code>%build</code>
+
+<code>gcc -o имя имя.c 
+
+<code>%install</code>
+
+<code>mkdir -p $RPM_BUILD_ROOT/usr/local/bin</code>
+
+<code>cp имя $RPM_BUILD_ROOT/usr/local/bin</code>
+
+<code>%clean</code>
+
+<code>rm -rf $RPM_BUILD_ROOT</code>
+
+<code>%files</code>
+
+<code>/usr/local/bin/имя</code>
+
+<code>#%doc</code>
+
+<code>%attr(0755,root,root)/usr/local/bin/k04-<№группы>-<№студента></code>
+
+<code>%changelog</code>
+
+<code>* Thu Oct 16 2012 <Фамилия></code>
+
+<code>- Added /usr/local/bin/k04-<№группы>-<№студента></code>
+
+6. Выполните сборку пакета.
+
+<code>$ rpmbuild -ba k04-№группы-№студента.spec</code>
+
+Если скрипт и spec файлы не содержат ошибок, то в результате в каталоге RPMS, будет создан бинарный пакет k04-№группы-№студента-1.1-1.el6.i686.rpm, а в каталоге SRPMS будет создан исходный пакет k04-№группы-№студента-1.1-1.el6.src.rpm.
+
+7. Установите пакет k04-№группы-№студента-1.1-1.el6.rpm. Выполните команду k04-<№группы>-<№студента>.
+
+<code>$ cd ~/rpmbuild/RPMS/arch(x86_64,i686)</code>
+
+<code>$ su</code>
+
+<code># rpm -i k04-№группы-№студента-1.1-1.el6.rpm</code>
+
+8. Проверьте работоспособность установленной программы. Выполните команду: 
+
+<code>$ k04-<№группы>-<№студента></code>
+
+9. Создайте на github.com новый git-репозиторий с именем 2013-k04-<номер_группы>-<номер_студента>. Загрузите в созданный git-репозиторий исходный код и spec-файл.
+
+<code>$ cd rpmbuild/SOURCES/i686</code>
+
+<code>$ git init</code>
+
+<code>$ git add .</code>
+
+<code>$ git commit -m "first commit"</code>
+
+<code>$ git remote add origin git@github.com:(username)/(your_repo).git</code>
+
+<code>$ git push -u origin master</code>
+
+== Создание нового rpm-репозитория ==
+
+1. Создайте новый репозиторий. Используйте утилиту createrepo.
+
+<code># yum install createrepo</code>
+
+<code># mkdir -p /var/www/html/repo/Packages</code>
+
+<code># cp k04-№группы-№студента-1.0-1.el6.i686.rpm /var/www/html/repo/Packages</code>
+
+<code># createrepo -v /var/www/html/repo/</code>
+
+2. Подключите созданный репозиторий к системе.
+
+Создайте файл /etc/yum.repos.d/my.repo со следующим содержимым:
+
+<code>[myrep]</code>
+
+<code>name=my-pack</code>
+
+<code>baseurl=http://localhost/repo</code>
+
+<code>enabled=1</code>
+
+<code>gpgcheck=0</code>
+
+<code># service httpd restart</code>
+
+<code># yum repolist</code>
+
+== Прием результатов ==
+
+В данной работе изучались утилиты управления пакетами и репозиториями rpm и yum, утилиты создания новых пакетов rpmbuild и репозиториев createrepo, а также закреплялись навыки работы с системой контроля версий git.
+
+Работа считается выполненной, если из git-репозитория на github.com можно загрузить пакет, установить его в системе и выполнить команду '''k04-<номер_группы>-<номер_студента>'''.
