@@ -200,55 +200,49 @@
 
 6. Выполните сборку пакета.
 
-<code>$ rpmbuild -ba k01-№группы-№студента.spec</code>
+ $ rpmbuild -ba k01-№группы-№студента.spec
 
 Если скрипт и spec файлы не содержат ошибок, то в результате в каталоге RPMS, будет создан бинарный пакет k01-№группы-№студента-1.0-1.el6.i686.rpm, а в каталоге SRPMS будет создан исходный пакет k01-№группы-№студента-1.0-1.el6.src.rpm.
 
 7. Установите пакет k01-№группы-№студента-1.0-1.el6.rpm. Выполните команду k01-<№группы>-<№студента>.
 
-<code>$ cd ~/rpmbuild/RPMS/arch(x86_64,i686)</code>
-
-<code>$ su</code>
-
-<code># rpm -i k01-№группы-№студента-1.0-1.el6.rpm</code>
+ $ cd ~/rpmbuild/RPMS/arch(x86_64,i686)
+ $ su
+ # rpm -i k01-№группы-№студента-1.0-1.el6.rpm
 
 8. Проверьте работоспособность установленной программы. Выполните команду: 
 
-<code>$ k01-<№группы>-<№студента></code>
+ $ k01-<№группы>-<№студента>
 
 == Создание rpm-пакета из программы на языке C ==
 
 1. Создайте новый пакет. Используйте утилиту rpmbuild. Установите группу средств разработки.
 
-<code># yum install @development tools</code>
-
-<code># yum install rpmdev*</code>
+ # yum install @development tools
+ # yum install rpmdev*
 
 2. Подготовьте каталоги для сборки пакета (SOURCES, SPECS, BUILD, RPMS, SRPMS):
 
-<code>$ rpmdev-setuptree</code>
+ $ rpmdev-setuptree
 
 3. Перейдите в каталог SOURCES. Создайте каталог k01-№группы-№студента-1.1. Например: k01-361-01-1.1 или k01-362-01-1.1.
 
-<code>$ cd ~/rpmbuild/SOURCES</code>
-
-<code>$ mkdir k01-№группы-№студента-1.1</code> 
+ $ cd ~/rpmbuild/SOURCES
+ $ mkdir k01-№группы-№студента-1.1 
 
 В качестве содержимого пакета создайте скрипт, разработанной программы на языке С
 
-<code>$ cd k01-№группы-№студента-1.1</code> 
-
-<code>$ vi k01-<№группы>-<№студента>.c</code>
+ $ cd k01-№группы-№студента-1.1
+ $ vi k01-<№группы>-<№студента>.c
 
 4. Создайте архив k01-№группы-№студента-1.1
 
-<code>$ cd /home/student/rpmbuild/SOURCES/</code>
-
-<code>$ tar cvfz k01-№группы-№студента-1.1.tar.gz k01-№группы-№студента-1.1.c</code>
+ $ cd /home/student/rpmbuild/SOURCES/
+ $ tar cvfz k01-№группы-№студента-1.1.tar.gz k01-№группы-№студента-1.1.c
 
 5. Перейдите в каталог SPECS.
 
-<code>$ cd ~/rpmbuild/SPECS</code>
+ $ cd ~/rpmbuild/SPECS
 
 Создайте файл имя.spec со следующим содержимым:
 
