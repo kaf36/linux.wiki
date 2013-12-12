@@ -27,61 +27,57 @@
 
 1. Выведите список доступных репозиториев и групп (коллекций) пакетов. Определите количество пакетов в кажом из них.
 
-<code># yum repolist</code>
-
-<code># yum grouplist</code>
+ # yum repolist
+ # yum grouplist
 
 2. Выведите список установленных пакетов и подсчитайте их количество.
 
-<code># rpm -qa | less</code>
-
-<code># rpm -qa | wc -l</code>
-
-<code># yum list installed | less</code>
+ # rpm -qa | less
+ # rpm -qa | wc -l
+ # yum list installed | less
 
 3. Определите установлен ли в системе пакет построения графиков функций gnuplot
 
-<code># rpm -qa | grep gnuplot</code>
+ # rpm -qa | grep gnuplot</code>
 
 Найдите пакет gnuplot в доступных репозиториях
 
-<code># yum search gnuplot</code>
+ # yum search gnuplot
 
 Выведите информацию о пакете gnuplot
 
-<code># yum info gnuplot</code>
+ # yum info gnuplot
 
 4. Установите пакет gnuplot. 
 
-<code># yum install gnuplot</code>
+ # yum install gnuplot
 
 Какие еще пакеты были установлены для удовлетворения зависимостей?
 
 5. Выведите информацию об установленном пакете
 
-<code># rpm -qi gnuplot</code>
-
-<code># yum list installed gnuplot</code>
+ # rpm -qi gnuplot
+ # yum list installed gnuplot
 
 6. Выведите список установленных файлов из пакета gnuplot
 
-<code># rpm -ql gnuplot</code>
+ # rpm -ql gnuplot
 
 Определите, к какому пакету относится файл /usr/bin/gnuplot-wx
 
-<code># rpm -qf /usr/bin/gnuplot-wx</code>
+ # rpm -qf /usr/bin/gnuplot-wx
 
 7. Определите зависимости для пакета gnuplot
 
-<code># yum deplist gnuplot</code>
+ # yum deplist gnuplot
 
 Попробуйте удалить пакет gnuplot-common с помощью утилиты rpm
 
-<code># rpm -e gnuplot-common</code>
+ # rpm -e gnuplot-common
 
 8. Удалите пакет gnuplot и его зависимости. Сравните работу утилит rpm и yum.
 
-<code># yum remove gnuplot-common</code>
+ # yum remove gnuplot-common
 
 == Подключение существующих репозиториев ==
 
@@ -89,61 +85,52 @@
 
 Создайте файл /etc/yum.repos.d/yandex.repo со следующим содержимым:
 
-<code>[yandex]</code>
+ [yandex]
 
-<code>name=yandex-updates</code>
-
-<code>baseurl=http://mirror.yandex.ru/epel/6/x86_64/</code>
-
-<code>enabled=1</code>
-
-<code>gpgcheck=0</code>
+ name=yandex-updates
+ baseurl=http://mirror.yandex.ru/epel/6/x86_64/
+ enabled=1
+ gpgcheck=0
 
 2. Убедитесь, что подключенный репозиторий доступен. 
 
-<code># yum clean all</code>
-
-<code># yum repolist yandex</code>
+ # yum clean all
+ # yum repolist yandex
 
 == Создание rpm-пакета из программы на языке Bash ==
 
 1. Создайте новый пакет. Используйте утилиту rpmbuild. Установите группу средств разработки.
 
-<code># yum install @development tools</code>
-
-<code># yum install rpmdev*</code>
+ # yum install @development tools
+ # yum install rpmdev*
 
 2. Подготовьте каталоги для сборки пакета (SOURCES, SPECS, BUILD, RPMS, SRPMS):
 
-<code>$ rpmdev-setuptree</code>
+ $ rpmdev-setuptree
 
 3. Перейдите в каталог SOURCES. Создайте каталог k01-№группы-№студента-1.0. Например: k01-361-01-1.0 или k01-362-01-1.0.
 
-<code>$ cd ~/rpmbuild/SOURCES</code>
-
-<code>$ mkdir k01-№группы-№студента-1.0</code> 
+ $ cd ~/rpmbuild/SOURCES
+ $ mkdir k01-№группы-№студента-1.0
 
 В качестве содержимого пакета создайте скрипт, выполняющий команду date.
 
-<code>$ cd k01-№группы-№студента-1.0</code> 
-
-<code>$ vi k01-<№группы>-<№студента></code>
+ $ cd k01-№группы-№студента-1.0
+ $ vi k01-<№группы>-<№студента>
 
 С помощью текстового редактора vi:
 
-<code>#!/bin/bash</code>
-
-<code>date</code>
+ #!/bin/bash
+ date
 
 4. Создайте архив k01-№группы-№студента-1.0
 
-<code>$ cd /home/student/rpmbuild/SOURCES/</code>
-
-<code>$ tar cvzf k01-№группы-№студента-1.0.tar.gz k01-№группы-№студента-1.0</code>
+ $ cd /home/student/rpmbuild/SOURCES/
+ $ tar cvzf k01-№группы-№студента-1.0.tar.gz k01-№группы-№студента-1.0
 
 5. Перейдите в каталог SPECS.
 
-<code>$ cd ~/rpmbuild/SPECS</code>
+ $ cd ~/rpmbuild/SPECS
 
 Создайте файл k01-№группы-№студента-1.0.spec со следующим содержимым:
 
