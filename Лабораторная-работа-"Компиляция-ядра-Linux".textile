@@ -135,8 +135,11 @@ _Примечание._ Вторая "особенность" @yum@ заключ
 # Переключитесь в терминал от имени пользователя root
 # Установите пакет @createrepo@:
 @# yum install -y createrepo@
-# Перейдите в каталог @/home/builder/RPMS/`uname -m`@
-# Создайте новый репозиторий из текущего каталога, например, такой командой:
+# Перейдите в каталог @/home/builder/RPMS/`uname -m`@:
+@# cd /home/builder/RPMS/`uname -m`@
+# Создайте репозиторий в этом каталоге:
+@# createrepo .@
+# Добавьте данный репозиторий в список системных репозиториев:
 @# echo -e "[mykernel]\nbaseurl=file:///$(pwd)\ngpgcheck=0 > /etc/yum.repos.d/mykernel.repo"@
 # Выполните обновление ядра, используя *только* собственный репозиторий, это можно сделать следующей командой:
 @# yum update kernel --disablerepo=* --enablerepo=mykernel@
