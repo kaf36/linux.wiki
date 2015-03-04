@@ -1,0 +1,98 @@
+h3. Цель работы
+
+Цель работы - изучить механизм модулей ядра Linux.
+
+h3. Подготовка
+
+Для данной работы используется минимальная установка CentOS.
+
+Готовый образ виртуальной машины: https://yadi.sk/d/GtR-j0BqenZ7u.
+
+Репозиторий с примерами: https://github.com/efanov/linux-kernel-modules.
+
+h3. Задание
+
+# Изучите исходный код модуля hello.c.
+# Персонализируйте модуль hello.c.
+# Изучите исходный код @Makefile@. Обратите внимание на @obj-m@.
+# Выполниет сборку модуля. 
+Выполните команду:
+<pre><code>
+$ make
+</code></pre>
+# Какие файлы появились в результате?
+
+Выполните команду:
+<pre><code>
+$ modinfo ./hello.ko
+</code></pre>
+
+Выполните команду:
+<pre><code>
+$ sudo insmod ./hello.ko
+</code></pre>
+
+Выполните команду:
+<pre><code>
+$ lsmod | head -n2
+</code></pre>
+
+Выполните команду:
+<pre><code>
+$ sudo rmmod hello
+</code></pre>
+
+Выполните команду:
+<pre><code>
+$ lsmod | head -n2
+</code></pre>
+
+Для вывода сообщений ядра из системного журнала используются два метода: с помощью утилиты dmesg и непосредственное чтение файла журнала @/var/log/messages@. Обратите внимание на формат вывода: файл журнала содержит метки времени поступления сообщений. Кроме того, прямое чтение файла журнала требует наличия прав root.
+
+Выполните команду:
+<pre><code>
+$ dmesg | tail
+</code></pre>
+
+Выполните команду:
+<pre><code>
+$ sudo cat /var/log/messages | tail
+</code></pre>
+
+h4. Исследование объектного файла модуля.
+
+Выполните команду:
+<pre><code>
+$ file hello.ko
+</code></pre>
+
+Выполните команду:
+<pre><code>
+$ objdump -t hello.ko
+</code></pre>
+
+Выполните команду:
+<pre><code>
+$ readelf -s hello.ko
+</code></pre>
+
+Выполните команду:
+<pre><code>
+$ cp hello.ko hello-1.ko
+</code></pre>
+
+Выполните команду:
+<pre><code>
+$ sudo insmod hello-1.ko
+</code></pre>
+
+Выполните команду:
+<pre><code>
+$ lsmod | grep hello
+</code></pre>
+
+# Какой командой можно удалить модуль из ядра?
+
+h3. Полезные источники
+* "Олег Цилюрик "Драйверы и модули ядра Linux"":http://mylinuxprog.blogspot.ru/2015_01_20_archive.html
+* "Роберт Лав Ядро Linux: описание процесса разработки. 3-е издание":http://www.williamspublishing.com/Books/978-5-8459-1779-9.html
