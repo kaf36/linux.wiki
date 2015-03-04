@@ -124,5 +124,5 @@ $ lsmod | grep hello
 # Под каким именем загружен модуль? Какой командой можно удалить модуль из ядра?
 
 h3. Полезные источники
-* "Олег Цилюрик "Драйверы и модули ядра Linux"":http://mylinuxprog.blogspot.ru/2015_01_20_archive.html
-* "Роберт Лав Ядро Linux: описание процесса разработки. 3-е издание":http://www.williamspublishing.com/Books/978-5-8459-1779-9.html
+* "Олег Цилюрик. Драйверы и модули ядра Linux":http://mylinuxprog.blogspot.ru/2015_01_20_archive.html
+* "Роберт Лав. Ядро Linux: описание процесса разработки. 3-е издание":http://www.williamspublishing.com/Books/978-5-8459-1779-9.html
