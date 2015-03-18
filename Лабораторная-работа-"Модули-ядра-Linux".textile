@@ -154,11 +154,13 @@ module_param_array( name, type, nump, perm )
 при этом этот динамический размер не может превысить статически зарезервированную максимальную размерность массива (такая попытка вызывает ошибку).
 
 # Выполните загрузку модуля с разными комбинациями параметров, например:
+
 <pre><code>
-# insmod mod_params.ko iparam=3 nparam=4 bparam=1 sparam=str1 cparam=str2 aparam=5,4,3
+$ sudo insmod mod_params.ko iparam=3 nparam=4 bparam=1 sparam=str1 cparam=str2 aparam=5,4,3
 </code></pre>
 
 # Изучите вывод модуля:
+
 <pre><code>
 $ dmesg | tail -n8 
 [15049.389328] ======================================== 
