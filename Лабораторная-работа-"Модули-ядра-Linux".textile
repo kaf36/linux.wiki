@@ -174,4 +174,5 @@ h3. Экспортирование символов
 
 h3. Полезные источники
 * "Олег Цилюрик. Драйверы и модули ядра Linux":http://mylinuxprog.blogspot.ru/2015_01_20_archive.html
+* "SysPlay":sysplay.in/index.php?pagefile=linux_internals
 * "Роберт Лав. Ядро Linux: описание процесса разработки. 3-е издание":http://www.williamspublishing.com/Books/978-5-8459-1779-9.html
