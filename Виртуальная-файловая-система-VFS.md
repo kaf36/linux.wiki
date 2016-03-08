@@ -4,7 +4,7 @@
 
 Пример `cp f1 f2` на разных ф.с.
 
-VFS - это абстрактный слой между процессами (программами) и реализациями файловых систем.
+**VFS - это абстрактный слой между процессами (программами) и реализациями файловых систем.**
 
 ## Классы (типы) ф.с.
 Три класса ф.с.:
@@ -33,7 +33,7 @@ VFS - это абстрактный слой между процессами (п
     const struct file_operations    *f_op
 
 [struct file_operations](http://lxr.free-electrons.com/source/include/linux/fs.h?v=3.10#L1517)
-### элемент каталога
+### элемент каталога (не имеет образа на диске)
 [struct dentry](http://lxr.free-electrons.com/source/include/linux/dcache.h?v=3.10#L103)
 
 [struct dentry_operations](http://lxr.free-electrons.com/source/include/linux/dcache.h?v=3.10#L146)
@@ -42,6 +42,29 @@ VFS - это абстрактный слой между процессами (п
 
 ## Системные вызовы к VFS
 
+# Связь с процессом
+
+[struct fs_struct](http://lxr.free-electrons.com/source/include/linux/fs_struct.h?v=3.10#L8)
+
+    struct fs_struct *my_fs_struct = задача->fs;
+    my_fs_struct->root.dentry->d_name.name
+    my_fs_struct->pwd.dentry->d_name.name
+
+## Таблица открытых файлов процесса
+
+[struct files_struct](http://lxr.free-electrons.com/source/include/linux/fdtable.h?v=3.10#L45)
+
+[struct fdtable](http://lxr.free-electrons.com/source/include/linux/fdtable.h?v=3.10#L24)
+
+[struct path](http://lxr.free-electrons.com/source/include/linux/path.h?v=3.10#L7)
+
+    struct fdtable *my_fdtable;
+    my_fdtable = files_fdtable(задача->files);
+    my_fdtable->fd[i]->f_path;
+
 # Вспомогательные структуры данных
 [struct list_head](http://lxr.free-electrons.com/source/include/linux/types.h?v=3.10#L185)
 
+[struct task_struct](http://lxr.free-electrons.com/source/include/linux/sched.h?v=3.10#L1033)
+
+[for_each_process](http://lxr.free-electrons.com/source/include/linux/sched.h?v=3.10#L2151)
