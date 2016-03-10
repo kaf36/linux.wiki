@@ -12,20 +12,28 @@
 * сетевые
 * виртуальные (`/proc`, ...)
 Монтирование.
+
 # Общая модель
 Объектно-ориентированный подход. Объект хранится в соответствующей структуре данных, которая включает в себя атрибуты объекта и указатель на таблицу методов объекта (указателей на функции).
+
 ## Четыре типа объектов
+
 ### суперблок
+
 [struct super_block](http://lxr.free-electrons.com/source/include/linux/fs.h?v=3.10#L1236)
 
 [extern struct list_head super_blocks](http://lxr.free-electrons.com/source/include/linux/fs.h?v=3.10#L1208)
 
 [struct super_operations](http://lxr.free-electrons.com/source/include/linux/fs.h?v=3.10#L1592)
+
 ### индексный дескриптор
+
 [struct inode](http://lxr.free-electrons.com/source/include/linux/fs.h?v=3.10#L521)
 
 [struct inode_operations](http://lxr.free-electrons.com/source/include/linux/fs.h?v=3.10#L1548)
+
 ### файл (не имеет образа на диске)
+
 [struct file](http://lxr.free-electrons.com/source/include/linux/fs.h?v=3.10#L763)
 
     loff_t                  f_pos
@@ -33,7 +41,9 @@
     const struct file_operations    *f_op
 
 [struct file_operations](http://lxr.free-electrons.com/source/include/linux/fs.h?v=3.10#L1517)
+
 ### элемент каталога (не имеет образа на диске)
+
 [struct dentry](http://lxr.free-electrons.com/source/include/linux/dcache.h?v=3.10#L103)
 
 [struct dentry_operations](http://lxr.free-electrons.com/source/include/linux/dcache.h?v=3.10#L146)
@@ -62,7 +72,14 @@
     my_fdtable = files_fdtable(задача->files);
     my_fdtable->fd[i]->f_path;
 
+# Регистрация типа ф.с.
+
+Каждая зарегистрированная ф.с. представлена в виде объекта [struct file_system_type](http://lxr.free-electrons.com/source/include/linux/fs.h?v=3.10#L1804)
+
 # Вспомогательные структуры данных
+
+[struct qstr](http://lxr.free-electrons.com/source/include/linux/dcache.h?v=3.10#L42)
+
 [struct list_head](http://lxr.free-electrons.com/source/include/linux/types.h?v=3.10#L185)
 
 [struct task_struct](http://lxr.free-electrons.com/source/include/linux/sched.h?v=3.10#L1033)
