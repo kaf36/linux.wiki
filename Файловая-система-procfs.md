@@ -15,3 +15,7 @@
 # Создание узла в procfs
 
 [static inline struct proc_dir_entry *proc_create](http://lxr.free-electrons.com/source/include/linux/proc_fs.h?v=3.10#L30)
+
+# Лабораторная работа
+
+[[Лабораторная работа "Файловая система procfs"]]
