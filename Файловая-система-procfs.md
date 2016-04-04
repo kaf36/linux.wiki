@@ -19,3 +19,9 @@
 # Лабораторная работа
 
 [[Лабораторная работа "Файловая система procfs"]]
+
+# Дополнительная информация
+
+Глава из книги ["The Linux Kernel Module Programming Guide"](http://linux.die.net/lkmpg/)
+
+[Manage /proc file with standard filesystem](http://linux.die.net/lkmpg/x810.html)
