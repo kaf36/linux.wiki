@@ -22,6 +22,6 @@
 
 # Дополнительная информация
 
-Глава из книги ["The Linux Kernel Module Programming Guide"](http://linux.die.net/lkmpg/)
+1. Глава из книги ["The Linux Kernel Module Programming Guide"](http://linux.die.net/lkmpg/) [Manage /proc file with standard filesystem](http://linux.die.net/lkmpg/x810.html)
 
-[Manage /proc file with standard filesystem](http://linux.die.net/lkmpg/x810.html)
+1. [Access the Linux kernel using the /proc filesystem](http://www.ibm.com/developerworks/linux/library/l-proc/index.html)
