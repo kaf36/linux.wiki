@@ -41,6 +41,8 @@
     atomic_long_t           f_count
     const struct file_operations    *f_op
 
+Файловые операции
+
 [struct file_operations](http://lxr.free-electrons.com/source/include/linux/fs.h?v=3.10#L1517)
 
 ### элемент каталога (не имеет образа на диске)
