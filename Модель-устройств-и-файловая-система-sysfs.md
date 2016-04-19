@@ -70,5 +70,9 @@
 
 ## 
 
+# Пример реализации
 
+[Sample kobject implementation](http://lxr.free-electrons.com/source/samples/kobject/kobject-example.c)
+
+# Ссылки
 [Презентация kobject, ksets, and ktypes](https://lwn.net/talks/fosdem-kobject/mgp00001.html)
