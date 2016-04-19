@@ -69,3 +69,6 @@
 # Файловая система sysfs
 
 ## 
+
+
+[Презентация kobject, ksets, and ktypes](https://lwn.net/talks/fosdem-kobject/mgp00001.html)
