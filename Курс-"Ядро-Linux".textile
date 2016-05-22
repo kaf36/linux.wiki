@@ -21,8 +21,20 @@ h3. Лабораторные работы
 h3. Ссылки
 
 * "Linux kernel map":http://www.makelinux.net/kernel_map/
+* http://lwn.net/Kernel/LDD3/
 * "Олег Цилюрик. Драйверы и модули ядра Linux":http://mylinuxprog.blogspot.ru/2015_01_20_archive.html
 * "Роберт Лав. Ядро Linux: описание процесса разработки. 3-е издание":http://www.williamspublishing.com/Books/978-5-8459-1779-9.html
 * "Презентация linux-kernel-slides.pdf":http://free-electrons.com/doc/training/linux-kernel/linux-kernel-slides.pdf
 * "Сборка собственного ядра Fedora":http://wiki.russianfedora.pro/index.php?title=%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0_%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D1%8F%D0%B4%D1%80%D0%B0_Fedora
+* http://www.linux.org/threads/linux-kernel-reading-guide.5384/
+* Documentation/kobject.txt http://lwn.net/Articles/266722/
+* API changes in the 2.6 kernel series http://lwn.net/Articles/2.6-kernel-api/
+* Porting device drivers to the 2.6 kernel http://lwn.net/Articles/driver-porting/
+* Toward a safer sysfs http://lwn.net/Articles/229774/
+
+h3. Дополнительные ссылки
+
+* http://helloworldcollection.de/
+* Greg Kroah-Hartman https://en.wikipedia.org/wiki/Greg_Kroah-Hartman
 * "gdb-tutorial-presentation.pdf":https://www.cs.umd.edu/~srhuang/teaching/cmsc212/gdb-tutorial-presentation.pdf
+
