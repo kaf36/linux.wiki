@@ -1,4 +1,4 @@
-# БЫСТРАЯ НАВИГАЦИЯ
+# Быстрый доступ
 * [Home](https://github.com/kaf36/linux/wiki)
 
 
